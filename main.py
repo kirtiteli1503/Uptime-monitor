@@ -48,3 +48,7 @@ def delete_site(site_id: int):
     if sites.pop(site_id, None) is None:
         raise HTTPException(404, "Site not found")
     return {"deleted": site_id}
+
+@app.get("/")
+def home():
+    return {"message": "Uptime monitor is running"}
