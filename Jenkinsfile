@@ -1,5 +1,7 @@
 pipeline {
   agent any
+  triggers { pollSCM('H/2 * * * *') }
+  stages {
   stages {
     stage('Test') {
       steps { sh 'docker build --target test -t uptime-test .' }
@@ -14,4 +16,5 @@ pipeline {
       }
     }
   }
+}
 }
